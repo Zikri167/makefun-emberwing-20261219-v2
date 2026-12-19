@@ -1,0 +1,31 @@
+/* Emberwing stage: one full-window canvas, letterboxed to 16:9 on any desktop. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: #0b1020; overflow: hidden; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #f4ead8;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, #3a2b4d 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, #17324a 0%, transparent 55%),
+    #0b1020;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #1b2436;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 190, 120, .18);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#boot {
+  position: absolute; left: 50%; top: 54%; transform: translateX(-50%);
+  letter-spacing: .22em; font-size: 13px; color: #ffd9a0;
+  text-shadow: 0 2px 12px rgba(0,0,0,.8); pointer-events: none;
+}
